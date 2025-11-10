@@ -1,0 +1,39 @@
+# Programa: Adivinar un número con "IA"
+
+# Variable con el nombre del autor
+autor = ["Andres Reina"]
+
+# Importamos librería para generar un número aleatorio
+import random
+
+# La IA intentará adivinar el número secreto que el usuario piensa
+print("Piensa en un número del 1 al 100 y la IA intentará adivinarlo.")
+input("Presiona ENTER cuando estés listo...")
+
+# Definimos los límites de búsqueda
+inferior = 1
+superior = 100
+intentos = 0
+
+# Bucle de búsqueda inteligente (tipo búsqueda binaria)
+while True:
+    intentos += 1
+    # La IA "piensa" en un número promedio entre los límites
+    prediccion = (inferior + superior) // 2
+    print(f"\n¿Tu número es {prediccion}?")
+    
+    # El usuario da una pista
+    respuesta = input("Escribe 'mayor', 'menor' o 'igual': ").lower()
+    
+    if respuesta == "igual":
+        print(f"\n¡La IA adivinó tu número en {intentos} intentos! 🧠")
+        break
+    elif respuesta == "mayor":
+        inferior = prediccion + 1
+    elif respuesta == "menor":
+        superior = prediccion - 1
+    else:
+        print("Respuesta no válida. Escribe: mayor / menor / igual.")
+        
+# Mostrar autor
+print("\nAutores del programa:", ", ".join(autor))

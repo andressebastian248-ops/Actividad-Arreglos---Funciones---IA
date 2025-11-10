@@ -1,0 +1,19 @@
+autor = ["Andres Reina"]
+
+def tabla_multiplicar(y):
+    resultados = []  
+    for x in range(1, 11): 
+        z = y * x
+        resultados.append((y, x, z))
+    return resultados
+
+y = int(input("Ingrese el número del que desea la tabla: "))
+
+tabla = tabla_multiplicar(y)
+
+print(f"\nTabla de multiplicar del {y}")
+print("Y  X  =  Z")
+for y_val, x_val, z_val in tabla:
+    print(f"{y_val} x {x_val} = {z_val}")
+
+print("\nAutor del programa:", ", ".join(autor))
